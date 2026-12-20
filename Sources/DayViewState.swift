@@ -1,7 +1,7 @@
 import Foundation
 
 public protocol DayViewStateUpdating: AnyObject {
-    func move(from oldDate: DateComponents, to newDate: DateComponents)
+    func move(from oldDateComponents: DateComponents, to newDateComponents: DateComponents)
 }
 
 public final class DayViewState {
@@ -21,11 +21,11 @@ public final class DayViewState {
         move(to: date.dateOnlyComponents(calendar: calendar), notifying: clients)
     }
 
-    public func move(to components: DateComponents) {
-        guard let year = components.year, let month = components.month, let day = components.day else { return }
-        let date = DateComponents(year: year, month: month, day: day)
-        guard date.isValidDate(in: calendar) else { return }
-        move(to: date, notifying: clients)
+    public func move(to dateComponents: DateComponents) {
+        guard let year = dateComponents.year, let month = dateComponents.month, let day = dateComponents.day else { return }
+        let newDateComponents = DateComponents(year: year, month: month, day: day)
+        guard newDateComponents.isValidDate(in: calendar) else { return }
+        move(to: newDateComponents, notifying: clients)
     }
 
     public func client(client: DayViewStateUpdating, didMoveTo date: Date) {
@@ -44,12 +44,12 @@ public final class DayViewState {
         clients.filter{$0 !== client}
     }
 
-    private func move(to date: DateComponents, notifying clients: [DayViewStateUpdating]) {
-        let oldDate = selectedDateComponents
-        guard date != oldDate else { return }
+    private func move(to newDateComponents: DateComponents, notifying clients: [DayViewStateUpdating]) {
+        let oldDateComponents = selectedDateComponents
+        guard newDateComponents != oldDateComponents else { return }
         for client in clients {
-            client.move(from: oldDate, to: date)
+            client.move(from: oldDateComponents, to: newDateComponents)
         }
-        selectedDateComponents = date
+        selectedDateComponents = newDateComponents
     }
 }

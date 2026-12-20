@@ -4,8 +4,8 @@ import Foundation
 private final class Observer: DayViewStateUpdating {
     var moves: [(from: DateComponents, to: DateComponents)] = []
 
-    func move(from oldDate: DateComponents, to newDate: DateComponents) {
-        moves.append((oldDate, newDate))
+    func move(from oldDateComponents: DateComponents, to newDateComponents: DateComponents) {
+        moves.append((oldDateComponents, newDateComponents))
     }
 }
 

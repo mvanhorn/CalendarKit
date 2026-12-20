@@ -130,8 +130,8 @@ public final class DayHeaderView: UIView, DaySelectorDelegate, DayViewStateUpdat
 
     // MARK: DayViewStateUpdating
 
-    public func move(from oldDate: DateComponents, to newDate: DateComponents) {
-        let newDate = newDate.date(in: calendar)
+    public func move(from oldDateComponents: DateComponents, to newDateComponents: DateComponents) {
+        let newDate = newDateComponents.date(in: calendar)
 
         let centerView = pagingViewController.viewControllers![0] as! DaySelectorController
         let startDate = centerView.startDate

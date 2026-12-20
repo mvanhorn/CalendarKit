@@ -424,9 +424,9 @@ public final class TimelinePagerView: UIView, UIGestureRecognizerDelegate, UIScr
 
     // MARK: DayViewStateUpdating
 
-    public func move(from oldDate: DateComponents, to newDate: DateComponents) {
-        let oldDate = oldDate.date(in: calendar)
-        let newDate = newDate.date(in: calendar)
+    public func move(from oldDateComponents: DateComponents, to newDateComponents: DateComponents) {
+        let oldDate = oldDateComponents.date(in: calendar)
+        let newDate = newDateComponents.date(in: calendar)
         let newController = configureTimelineController(date: newDate)
 
         delegate?.timelinePager(timelinePager: self, willMoveTo: newDate)
